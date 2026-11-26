@@ -1,0 +1,8 @@
+import { ArrowUpRight, Shuffle, Zap } from "lucide-react";
+import Portal from "./Portal";
+export default function PortalLaunch({ onExplore, onRandom, busy }) {
+  return <section className="pv-panel relative mx-auto mb-12 max-w-7xl overflow-hidden rounded-3xl px-6 py-10 sm:px-10" aria-label="Interactive portal launch bay">
+    <div className="pv-orbit pv-orbit-one" aria-hidden="true"/><div className="pv-orbit pv-orbit-two" aria-hidden="true"/>
+    <div className="relative z-10 grid items-center gap-8 lg:grid-cols-2"><div><p className="pv-eyebrow">GATEWAY 001 / PORTAL LAUNCH BAY</p><h2 className="mt-3 text-3xl font-black leading-tight sm:text-5xl">YOUR NEXT REALITY <span className="text-lime-400">AWAITS.</span></h2><p className="mt-5 max-w-lg leading-7 text-slate-300">Activate the gateway to browse the lifeform archive, or jump to a random character in the multiverse.</p><div className="mt-7 flex flex-wrap gap-3"><button type="button" onClick={onExplore} className="pv-primary inline-flex items-center gap-2 rounded-xl px-5 py-3 font-bold">EXPLORE ARCHIVE <ArrowUpRight size={18}/></button><button type="button" onClick={onRandom} disabled={busy} className="pv-secondary inline-flex items-center gap-2 rounded-xl px-5 py-3 font-bold disabled:opacity-50"><Shuffle size={17}/>{busy ? "CALIBRATING..." : "RANDOM WARP"}</button></div></div><div className="pv-launch-portal relative mx-auto flex min-h-[290px] w-full max-w-[420px] scale-[0.85] items-center justify-center sm:scale-100"><div className="pv-portal-halo"/><Portal onClick={onRandom}/><span className="pointer-events-none absolute bottom-0 flex items-center gap-2 font-mono text-[10px] tracking-widest text-cyan-300"><Zap size={13}/> CLICK PORTAL TO WARP</span></div></div>
+  </section>;
+}

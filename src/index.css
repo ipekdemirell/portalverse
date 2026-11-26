@@ -1,0 +1,840 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  color: #f5f7fb;
+  background: #080d19;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: #080d19;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid #a3e635;
+  outline-offset: 4px;
+}
+
+
+
+.multiverse-stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(1px 1px at 8% 12%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 22% 75%, #b8f7d0 98%, transparent),
+    radial-gradient(1px 1px at 41% 31%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 64% 18%, #b5faff 98%, transparent),
+    radial-gradient(1px 1px at 82% 68%, #fff 98%, transparent),
+    radial-gradient(2px 2px at 93% 26%, #d9f99d 98%, transparent);
+  background-size: 310px 270px;
+  opacity: 0.48;
+  animation: star-drift 65s linear infinite;
+}
+
+@keyframes star-drift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 310px -270px;
+  }
+}
+
+.multiverse-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(163, 230, 53, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 230, 53, 0.045) 1px, transparent 1px);
+  background-size: 65px 65px;
+  mask-image: linear-gradient(to bottom, transparent, black 25%, transparent);
+}
+
+.garage-atmosphere {
+  background:
+    radial-gradient(ellipse at 75% 42%, rgba(132, 204, 22, 0.16), transparent 43%),
+    radial-gradient(ellipse at 10% 75%, rgba(6, 182, 212, 0.11), transparent 40%),
+    linear-gradient(135deg, #111a23 0%, #080d19 55%, #101b1d 100%);
+}
+
+.neon-text {
+  text-shadow:
+    0 0 20px rgba(163, 230, 53, 0.28),
+    0 0 60px rgba(132, 204, 22, 0.12);
+}
+
+
+
+.portal-home {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  isolation: isolate;
+
+  border: 8px solid #b4f45d;
+  border-radius: 48% 52% 46% 54% / 55% 44% 56% 45%;
+
+  background: #052e16;
+
+  box-shadow:
+    0 0 15px #d9f99d,
+    0 0 42px #84cc16,
+    0 0 100px rgba(34, 197, 94, 0.5),
+    0 0 180px rgba(34, 197, 94, 0.15),
+    inset 0 0 35px #bef264;
+
+  animation: portal-breathe 5s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+.group:hover .portal-home {
+  filter: brightness(1.22);
+}
+
+.portal-home::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 18px #eaffb2,
+    inset 0 0 60px rgba(163, 230, 53, 0.65);
+  pointer-events: none;
+}
+
+.portal-home::after {
+  content: "";
+  position: absolute;
+  inset: 12%;
+  z-index: 3;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(2, 44, 34, 0.85),
+    rgba(5, 80, 45, 0.45) 45%,
+    transparent 75%
+  );
+  filter: blur(16px);
+  pointer-events: none;
+}
+
+.portal-home-swirl {
+  position: absolute;
+  inset: -60%;
+  border-radius: 42%;
+  background: conic-gradient(
+    from 0deg,
+    #052e16,
+    #16a34a,
+    #bef264,
+    #0d9488,
+    #14532d,
+    #d9f99d,
+    #22c55e,
+    #064e3b,
+    #052e16
+  );
+  animation: portal-home-spin 5s linear infinite;
+}
+
+.portal-home-swirl-one {
+  filter: saturate(1.35);
+}
+
+.portal-home-swirl-two {
+  inset: -40%;
+  opacity: 0.8;
+  filter: blur(15px);
+  animation-duration: 3.4s;
+  animation-direction: reverse;
+}
+
+.portal-home-swirl-three {
+  inset: -25%;
+  opacity: 0.85;
+  filter: blur(22px);
+  animation-duration: 2.1s;
+}
+
+.portal-home-center {
+  position: absolute;
+  inset: 22%;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(217, 249, 157, 0.8) 0%,
+    rgba(74, 222, 128, 0.55) 35%,
+    rgba(5, 150, 105, 0.2) 65%,
+    transparent 100%
+  );
+  filter: blur(23px);
+  animation: portal-core-pulse 3s ease-in-out infinite;
+}
+
+.portal-home-sparks {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle, #f0ffc7 1.5px, transparent 3px),
+    radial-gradient(circle, #86efac 2px, transparent 4px),
+    radial-gradient(circle, #d9f99d 1px, transparent 3px);
+  background-size: 47px 53px, 71px 67px, 83px 79px;
+  opacity: 0.65;
+  animation: portal-home-spin 18s linear infinite reverse;
+  pointer-events: none;
+}
+
+@keyframes portal-home-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portal-breathe {
+  0%, 100% {
+    border-radius: 48% 52% 46% 54% / 55% 44% 56% 45%;
+    box-shadow:
+      0 0 15px #d9f99d,
+      0 0 42px #84cc16,
+      0 0 100px rgba(34, 197, 94, 0.5),
+      inset 0 0 35px #bef264;
+  }
+
+  50% {
+    border-radius: 54% 46% 53% 47% / 45% 55% 46% 54%;
+    box-shadow:
+      0 0 25px #d9f99d,
+      0 0 65px #84cc16,
+      0 0 135px rgba(34, 197, 94, 0.65),
+      inset 0 0 50px #bef264;
+  }
+}
+
+@keyframes portal-core-pulse {
+  0%, 100% {
+    transform: scale(0.88);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.16);
+    opacity: 1;
+  }
+}
+
+
+
+.portal-transition {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  pointer-events: all;
+  background: rgba(2, 6, 23, 0.16);
+}
+
+.portal-vortex {
+  position: relative;
+  width: 180px;
+  height: 220px;
+  overflow: hidden;
+  isolation: isolate;
+  border: 7px solid #a3e635;
+  border-radius: 50%;
+  background: #14532d;
+  box-shadow:
+    0 0 35px #a3e635,
+    0 0 100px #22c55e,
+    inset 0 0 40px #052e16;
+  animation: portal-expand 1.05s ease-in forwards;
+}
+
+.portal-layer {
+  position: absolute;
+  inset: -50%;
+  border-radius: 45%;
+  transform-origin: center;
+  background: conic-gradient(
+    #052e16,
+    #15803d,
+    #a3e635,
+    #bbf7d0,
+    #22c55e,
+    #064e3b,
+    #84cc16,
+    #052e16
+  );
+}
+
+.portal-layer-one {
+  animation: portal-spin 1.6s linear infinite;
+}
+
+.portal-layer-two {
+  inset: -30%;
+  opacity: 0.65;
+  filter: blur(12px);
+  animation: portal-spin 2.4s linear infinite reverse;
+}
+
+.portal-layer-three {
+  inset: -15%;
+  opacity: 0.75;
+  filter: blur(18px);
+  animation: portal-spin 1.1s linear infinite;
+}
+
+.portal-core {
+  position: absolute;
+  inset: 22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    #d9f99d,
+    #4ade80 35%,
+    #15803d 75%,
+    transparent
+  );
+  filter: blur(16px);
+}
+
+@keyframes portal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes portal-expand {
+  0% {
+    transform: scale(0.05) rotate(-15deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: scale(18) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+
+
+.hologram-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.hologram-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(163, 230, 53, 0.55);
+  box-shadow: 0 0 45px rgba(132, 204, 22, 0.12);
+}
+
+.hologram-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    120deg,
+    transparent 20%,
+    rgba(163, 230, 53, 0.04) 45%,
+    transparent 70%
+  );
+}
+
+@keyframes star-drift {
+  to {
+    background-position: 310px -270px;
+  }
+}
+
+
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .multiverse-stars,
+  .portal-home,
+  .portal-home-swirl,
+  .portal-home-center,
+  .portal-home-sparks,
+  .portal-vortex,
+  .portal-layer {
+    animation: none !important;
+  }
+}
+
+
+
+.home-portal {
+  position: relative;
+  width: 88%;
+  height: 88%;
+  overflow: hidden;
+  isolation: isolate;
+  border: 7px solid #baff55;
+  border-radius: 48% 52% 46% 54% / 55% 44% 56% 45%;
+  background: #052e16;
+
+  box-shadow:
+    0 0 18px #d9f99d,
+    0 0 55px #84cc16,
+    0 0 115px rgba(34, 197, 94, 0.5),
+    inset 0 0 30px #bef264;
+
+  transform: rotate(-8deg);
+  animation: home-portal-morph 5s ease-in-out infinite;
+  transition: filter 0.4s ease;
+}
+
+.group:hover .home-portal {
+  filter: brightness(1.3) saturate(1.2);
+}
+
+.home-portal-flow {
+  position: absolute;
+  inset: -60%;
+  border-radius: 43%;
+  transform-origin: center;
+}
+
+.home-portal-flow-one {
+  background: conic-gradient(
+    from 0deg,
+    #052e16 0deg,
+    #16a34a 40deg,
+    #bef264 75deg,
+    #064e3b 120deg,
+    #06b6d4 155deg,
+    #22c55e 205deg,
+    #d9f99d 245deg,
+    #14532d 290deg,
+    #052e16 360deg
+  );
+  animation: home-vortex-spin 6s linear infinite;
+}
+
+.home-portal-flow-two {
+  inset: -38%;
+  opacity: 0.85;
+  background: conic-gradient(
+    #052e16,
+    #a3e635,
+    #10b981,
+    #022c22,
+    #d9f99d,
+    #0891b2,
+    #052e16
+  );
+  filter: blur(13px);
+  animation: home-vortex-spin 3.8s linear infinite reverse;
+}
+
+.home-portal-flow-three {
+  inset: -18%;
+  opacity: 0.85;
+  background: conic-gradient(
+    #14532d,
+    #4ade80,
+    #d9f99d,
+    #064e3b,
+    #22c55e,
+    #bef264,
+    #14532d
+  );
+  filter: blur(20px);
+  animation: home-vortex-spin 2.4s linear infinite;
+}
+
+.home-portal-depth {
+  position: absolute;
+  inset: 14%;
+  z-index: 2;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse,
+    rgba(2, 6, 23, 0.92) 0%,
+    rgba(2, 44, 34, 0.9) 28%,
+    rgba(5, 150, 105, 0.45) 57%,
+    transparent 78%
+  );
+  filter: blur(14px);
+  animation: home-depth-pulse 3s ease-in-out infinite;
+}
+
+.home-portal-energy {
+  position: absolute;
+  inset: 25%;
+  z-index: 3;
+  border-radius: 50%;
+  background: conic-gradient(
+    #d9f99d,
+    transparent,
+    #4ade80,
+    transparent,
+    #bef264,
+    transparent,
+    #d9f99d
+  );
+  filter: blur(16px);
+  opacity: 0.7;
+  animation: home-vortex-spin 2s linear infinite;
+}
+
+.home-portal-particles {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  border-radius: inherit;
+  background-image:
+    radial-gradient(circle, #f7fee7 2px, transparent 4px),
+    radial-gradient(circle, #bef264 1.5px, transparent 3px),
+    radial-gradient(circle, #67e8f9 1.5px, transparent 3px);
+  background-size:
+    47px 59px,
+    71px 83px,
+    101px 97px;
+  opacity: 0.75;
+  animation: home-vortex-spin 16s linear infinite reverse;
+}
+
+.home-portal-rim {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 0 18px #f7fee7,
+    inset 0 0 45px #a3e635,
+    inset 0 0 75px rgba(34, 197, 94, 0.5);
+  pointer-events: none;
+}
+
+.home-portal-aura {
+  position: absolute;
+  width: 95%;
+  height: 95%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.home-portal-aura-one {
+  border: 1px solid rgba(163, 230, 53, 0.2);
+  box-shadow: 0 0 60px rgba(132, 204, 22, 0.15);
+  animation: home-aura-pulse 4s ease-in-out infinite;
+}
+
+.home-portal-aura-two {
+  width: 105%;
+  height: 105%;
+  border: 1px dashed rgba(103, 232, 249, 0.18);
+  animation: home-vortex-spin 28s linear infinite;
+}
+
+@keyframes home-vortex-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes home-portal-morph {
+  0%, 100% {
+    border-radius: 48% 52% 46% 54% / 55% 44% 56% 45%;
+    transform: rotate(-8deg) scale(1);
+  }
+
+  50% {
+    border-radius: 54% 46% 52% 48% / 45% 55% 46% 54%;
+    transform: rotate(-5deg) scale(1.025);
+  }
+}
+
+@keyframes home-depth-pulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.9;
+  }
+
+  50% {
+    transform: scale(1.12);
+    opacity: 0.7;
+  }
+}
+
+@keyframes home-aura-pulse {
+  0%, 100% {
+    transform: scale(0.92);
+    opacity: 0.4;
+  }
+
+  50% {
+    transform: scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-portal,
+  .home-portal-flow,
+  .home-portal-depth,
+  .home-portal-energy,
+  .home-portal-particles,
+  .home-portal-aura {
+    animation: none !important;
+  }
+}
+
+
+
+
+
+
+
+@media (pointer: fine) {
+  html,
+  body,
+  body *,
+  body *::before,
+  body *::after {
+    cursor: url("/images/portal-gun-cursor.png") 32 32, auto !important;
+  }
+
+  input,
+  textarea,
+  [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
+
+
+.multiverse-stars,
+.multiverse-grid,
+.garage-atmosphere::before,
+.garage-atmosphere::after {
+  pointer-events: none;
+}
+
+
+input,
+select,
+button,
+a {
+  position: relative;
+  pointer-events: auto;
+}
+
+.multiverse-grid {
+  display: none !important;
+}
+
+
+
+@keyframes planet-drift {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(
+      var(--planet-x),
+      var(--planet-y),
+      0
+    ) rotate(12deg);
+  }
+
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+.floating-planet {
+  animation-name: planet-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  will-change: transform;
+  filter: saturate(1.3);
+}
+
+
+main > section.bg-\[\#0b1120\] {
+  background-color: #100d18;
+}
+
+
+.garage-atmosphere {
+  background-color: #09080e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-planet {
+    animation: none !important;
+  }
+}
+
+
+
+:root {
+  --portal-bg: #071411;
+  --portal-panel: #0e2925;
+  --portal-green: #a3e635;
+  --portal-cyan: #22d3ee;
+}
+
+
+html,
+body,
+#root {
+  min-height: 100%;
+  background-color: var(--portal-bg);
+}
+
+
+.bg-\[\#070d19\],
+.bg-\[\#070c14\],
+.bg-\[\#080d19\],
+.bg-\[\#09080e\] {
+  background-color: #071411;
+}
+
+.bg-\[\#0b1120\],
+.bg-\[\#100d18\],
+.bg-\[\#101827\] {
+  background-color: #0e2925;
+}
+
+.bg-\[\#0b1620\],
+.bg-\[\#0b1520\],
+.bg-\[\#191124\] {
+  background-color: #12342e;
+}
+
+
+.portalverse-card {
+  background: linear-gradient(
+    145deg,
+    rgba(14, 41, 37, 0.94),
+    rgba(7, 20, 17, 0.96)
+  );
+  border: 1px solid rgba(163, 230, 53, 0.18);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+  transition: transform 250ms, border-color 250ms,
+    box-shadow 250ms;
+}
+
+.portalverse-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
+}
+
+
+.portalverse-glow {
+  color: #a3e635;
+  text-shadow: 0 0 22px rgba(163, 230, 53, 0.35);
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .portalverse-card {
+    transition: none;
+  }
+}
+
+
+:root { --portal-bg:#071411; --portal-panel:#0e2925; --portal-green:#a3e635; --portal-cyan:#22d3ee; }
+html,body,#root { min-height:100%; background:#071411; }
+.portalverse-character-card { position:relative; box-shadow:0 12px 38px rgba(0,0,0,.24); transition:transform .25s,border-color .25s,box-shadow .25s; }
+.portalverse-character-card::after { content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; background:linear-gradient(145deg,rgba(34,211,238,.09),transparent 42%,rgba(163,230,53,.04)); }
+.portalverse-character-card:hover { border-color:rgba(34,211,238,.7); box-shadow:0 0 34px rgba(34,211,238,.18),0 14px 45px rgba(0,0,0,.3); }
+.radar-sweep { background:conic-gradient(from 0deg,transparent 0deg,transparent 265deg,rgba(34,211,238,.03) 280deg,rgba(34,211,238,.28) 359deg,transparent 360deg); animation:radar-spin 7s linear infinite; }
+@keyframes radar-spin {to{transform:rotate(360deg)}}
+.star-chart-lines { background-image:linear-gradient(rgba(34,211,238,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.07) 1px,transparent 1px); background-size:36px 36px; }
+.portal-transition { background:radial-gradient(circle,rgba(34,211,238,.14),rgba(7,20,17,.5) 65%,rgba(7,20,17,.92)); }
+.portal-vortex { filter:drop-shadow(0 0 24px rgba(34,211,238,.45)) drop-shadow(0 0 38px rgba(163,230,53,.4)); }
+@media(prefers-reduced-motion:reduce){.radar-sweep{animation:none}.portalverse-character-card{transition:none}}
+
+
+:root { color-scheme: dark; --pv-deep:#041c17; --pv-forest:#0a332a; --pv-teal:#10bfa7; --pv-cyan:#40e5ef; --pv-lime:#b8f83d; }
+html,body,#root { background:var(--pv-deep)!important; }
+body { background-image:radial-gradient(ellipse at 15% 12%,rgba(30,200,154,.18),transparent 45%),radial-gradient(ellipse at 85% 70%,rgba(36,210,236,.11),transparent 50%); }
+#root > * { isolation:isolate; }
+.portalverse-home { background:linear-gradient(180deg,#051b16 0%,#0a332a 47%,#041b17 100%)!important; }
+.portalverse-hero { min-height:740px; }
+.portalverse-hero::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:radial-gradient(circle at 73% 45%,rgba(176,255,65,.16),transparent 34%),linear-gradient(180deg,transparent 68%,#061e19 100%); }
+.portalverse-hero > .relative { position:relative; z-index:2; }
+.portalverse-home section:not(.portalverse-hero) { background-image:linear-gradient(125deg,rgba(9,69,53,.22),transparent 65%); }
+.portalverse-home h1 { text-shadow:0 5px 40px rgba(0,0,0,.55); }
+.portalverse-home h2 { letter-spacing:-.045em; }
+.portalverse-home button,.portalverse-home a { -webkit-tap-highlight-color:transparent; }
+.portalverse-home .rounded-3xl,.portalverse-home .rounded-2xl { box-shadow:inset 0 1px 0 rgba(91,249,211,.08),0 18px 48px rgba(0,0,0,.2); }
+.portalverse-character-card { background:linear-gradient(150deg,rgba(13,65,52,.97),rgba(4,29,26,.97))!important; border-color:rgba(80,231,197,.28)!important; }
+.portalverse-character-card:hover { border-color:#40e5ef!important; transform:translateY(-8px) scale(1.015); box-shadow:0 0 0 1px rgba(64,229,239,.35),0 22px 60px rgba(3,21,18,.7),0 0 45px rgba(64,229,239,.17)!important; }
+.portalverse-character-card img { filter:saturate(1.12) contrast(1.06); }
+.portalverse-character-card:hover img { filter:saturate(1.35) contrast(1.09); }
+.radar-sweep { box-shadow:inset 0 0 90px rgba(57,236,205,.07); }
+.star-chart-lines { background-image:radial-gradient(circle,rgba(109,246,219,.45) 1px,transparent 2px),linear-gradient(rgba(34,211,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.06) 1px,transparent 1px);background-size:71px 63px,38px 38px,38px 38px; }
+.bg-\[\#070d19\],.bg-\[\#070c14\],.bg-\[\#080d19\],.bg-\[\#09080e\] { background-color:#061e19!important; }
+.bg-\[\#0b1120\],.bg-\[\#100d18\],.bg-\[\#101827\],.bg-\[\#0e2925\] { background-color:#0b3028!important; }
+@media(prefers-reduced-motion:reduce){.portalverse-character-card:hover{transform:none}}
+
+
+/* Portalverse 3.0: reusable holographic surfaces and navigation effects. */
+.pv-panel {position:relative;background:linear-gradient(135deg,rgba(13,49,40,.94),rgba(5,27,24,.94));border:1px solid rgba(93,231,186,.23);box-shadow:0 18px 60px rgba(0,0,0,.18),inset 0 1px rgba(181,255,215,.06)}
+.pv-eyebrow{font:700 10px/1.6 ui-monospace,monospace;letter-spacing:.22em;color:#a3e635}
+.pv-stat{border:1px solid rgba(103,232,249,.17);background:linear-gradient(160deg,rgba(15,69,54,.65),rgba(5,30,27,.72));transition:transform .25s,border-color .25s}
+.pv-stat:hover{transform:translateY(-4px);border-color:rgba(163,230,53,.55)}
+.pv-meter{height:4px;border-radius:8px;background:rgba(255,255,255,.1);overflow:hidden}.pv-meter span{display:block;width:70%;height:100%;background:linear-gradient(90deg,#a3e635,#67e8f9);animation:pv-meter 4s ease-in-out infinite alternate}
+.pv-live-dot{height:8px;width:8px;border-radius:50%;background:#a3e635;box-shadow:0 0 14px #a3e635;animation:pv-blink 1.7s ease-in-out infinite}
+.pv-primary{background:#a3e635;color:#071411;transition:transform .2s,box-shadow .2s}.pv-primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(163,230,53,.25)}
+.pv-secondary{border:1px solid rgba(103,232,249,.4);background:rgba(103,232,249,.08);color:#a5f3fc;transition:background .2s,transform .2s}.pv-secondary:hover{background:rgba(103,232,249,.17);transform:translateY(-3px)}
+.pv-orbit{position:absolute;width:340px;height:340px;border:1px dashed rgba(103,232,249,.15);border-radius:50%;right:8%;top:0;animation:pv-spin 32s linear infinite;pointer-events:none}.pv-orbit-two{width:490px;height:490px;right:2%;top:-65px;animation-direction:reverse}
+.pv-launch-portal{filter:drop-shadow(0 0 24px rgba(163,230,53,.25))}.pv-portal-halo{position:absolute;inset:12%;border-radius:50%;border:2px dashed rgba(163,230,53,.3);animation:pv-spin 16s linear infinite;pointer-events:none}
+.pv-holo-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 5px,rgba(103,232,249,.035) 6px 7px)}
+.pv-holo-scan:before{content:"";position:absolute;left:0;right:0;height:3px;top:0;background:linear-gradient(90deg,transparent,#a3e635,transparent);box-shadow:0 0 20px #a3e635;animation:pv-scan 6s linear infinite;opacity:.7}
+.pv-timeline-node{height:13px;width:13px;border:2px solid #a3e635;border-radius:50%;background:#0c3026;box-shadow:0 0 12px rgba(163,230,53,.6)}
+.pv-galaxy-map{background:radial-gradient(circle at 50% 50%,rgba(35,115,91,.6),transparent 42%),radial-gradient(circle at 22% 75%,rgba(8,145,178,.22),transparent 36%),#041b18;background-image:radial-gradient(circle at 50% 50%,rgba(35,115,91,.6),transparent 42%),radial-gradient(circle at 22% 75%,rgba(8,145,178,.22),transparent 36%),radial-gradient(#a3e635 0.6px,transparent .7px);background-size:auto,auto,27px 27px}
+.pv-galaxy-rings{background:repeating-radial-gradient(circle at center,transparent 0 63px,rgba(103,232,249,.12) 64px 65px,transparent 66px 128px)}
+.pv-map-sweep{background:conic-gradient(from 0deg at 50% 50%,transparent 0deg,rgba(103,232,249,.15) 45deg,transparent 75deg);animation:pv-spin 12s linear infinite}
+.pv-map-node{transition:transform .25s,box-shadow .25s;box-shadow:0 0 18px rgba(103,232,249,.2)}.pv-map-node:hover{transform:translate(-50%,-50%) scale(1.18)}.pv-map-node-active{box-shadow:0 0 26px rgba(163,230,53,.75)}
+@keyframes pv-spin{to{transform:rotate(360deg)}}@keyframes pv-scan{to{top:100%}}@keyframes pv-blink{50%{opacity:.35}}@keyframes pv-meter{to{width:93%}}
+@media(max-width:640px){.pv-orbit{right:-45%;width:260px;height:260px}.pv-orbit-two{width:360px;height:360px}.pv-galaxy-map{min-height:320px}}
+@media(prefers-reduced-motion:reduce){.pv-meter span,.pv-live-dot,.pv-orbit,.pv-portal-halo,.pv-holo-scan:before,.pv-map-sweep{animation:none!important}}
