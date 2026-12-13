@@ -1,3 +1,4 @@
+import QuantumCommandCenter from "../components/QuantumCommandCenter";
 import CommandDashboard from "../components/CommandDashboard";
 import PortalLaunch from "../components/PortalLaunch";
 import { apiFetch } from "../services/api";
@@ -196,6 +197,7 @@ export default function Home() {
 
   return (
     <main className="portalverse-home relative isolate overflow-hidden bg-transparent text-white">
+      <QuantumCommandCenter />
 
 
       

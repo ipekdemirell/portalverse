@@ -1,0 +1,21 @@
+/* Ship circles the perimeter so it never blocks the central reading area. */
+.pv-spaceship-layer{position:fixed;inset:0;z-index:12;pointer-events:none;overflow:hidden;contain:layout paint}
+.pv-spaceship-flight{position:absolute;width:clamp(115px,13vw,205px);left:0;top:0;will-change:transform;animation:pv-ship-route 38s linear infinite}
+.pv-spaceship-bob{position:relative;animation:pv-ship-bob 2.4s ease-in-out infinite alternate;filter:drop-shadow(0 0 12px #65f4d16b)}
+.pv-spaceship-bob img{display:block;width:100%;height:auto;user-select:none}
+.pv-spaceship-trail{position:absolute;z-index:-1;top:63%;left:-20%;width:40%;height:12%;border-radius:100%;background:#48ffeb7c;filter:blur(12px);animation:pv-engine-pulse .5s ease-in-out infinite alternate}
+.pv-spaceship-hide{pointer-events:auto;position:absolute;right:12px;bottom:12px;width:24px;height:24px;border-radius:50%;border:1px solid #b5f49d44;background:#071411aa;color:#b5f49d;font-size:17px;opacity:.5;transition:opacity .2s}
+.pv-spaceship-hide:hover{opacity:1}
+@keyframes pv-ship-route{
+  0%{transform:translate3d(-220px,12vh,0) rotate(-9deg)}
+  16%{transform:translate3d(8vw,5vh,0) rotate(6deg)}
+  34%{transform:translate3d(calc(100vw - 205px),9vh,0) rotate(11deg)}
+  50%{transform:translate3d(calc(100vw - 170px),54vh,0) rotate(15deg)}
+  65%{transform:translate3d(calc(100vw - 240px),76vh,0) rotate(-8deg)}
+  83%{transform:translate3d(5vw,70vh,0) rotate(-14deg)}
+  100%{transform:translate3d(-220px,12vh,0) rotate(-9deg)}
+}
+@keyframes pv-ship-bob{from{transform:translateY(-7px)}to{transform:translateY(8px)}}
+@keyframes pv-engine-pulse{from{opacity:.45;transform:scaleX(.8)}to{opacity:1;transform:scaleX(1.2)}}
+@media(max-width:640px){.pv-spaceship-flight{width:100px;animation-duration:46s}.pv-spaceship-layer{opacity:.8}.pv-spaceship-hide{right:8px;bottom:8px}}
+@media(prefers-reduced-motion:reduce){.pv-spaceship-flight,.pv-spaceship-bob,.pv-spaceship-trail{animation:none!important}.pv-spaceship-flight{transform:translate3d(calc(100vw - 135px),12vh,0)}}

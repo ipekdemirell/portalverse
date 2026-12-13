@@ -1,3 +1,12 @@
+import RickSpaceship from "./components/RickSpaceship";
+import MiniRickMorty from "./components/MiniRickMorty";
+import Arcade from "./pages/Arcade";
+import { DiscoveryProvider } from "./context/DiscoveryContext";
+import PortalGun from "./pages/PortalGun";
+import DNALab from "./pages/DNALab";
+import Missions from "./pages/Missions";
+import Passport from "./pages/Passport";
+import AdventureDock from "./components/AdventureDock";
 import FloatingPlanets from "./components/FloatingPlanets";
 
 import {
@@ -49,6 +58,7 @@ function App() {
   return (
   <BrowserRouter>
     <PortalProvider>
+      <DiscoveryProvider>
       <div className="relative isolate flex min-h-screen flex-col bg-[#071411]">
 
         
@@ -56,7 +66,7 @@ function App() {
 
         
         {/* Shared background is mounted once, so it stays consistent across routes. */}
-        <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true"><FloatingPlanets count={14} /></div>
+        <div className="pv-planets-restored pointer-events-none fixed inset-0 overflow-hidden" aria-hidden="true"><FloatingPlanets count={14} /></div>
         <div className="relative z-20">
           <Navbar />
         </div>
@@ -64,7 +74,12 @@ function App() {
         
         <div className="relative z-10 flex-1">
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<><Home /><AdventureDock /></>} />
+            <Route path="/portal-gun" element={<PortalGun />} />
+            <Route path="/dna-lab" element={<DNALab />} />
+            <Route path="/missions" element={<Missions />} />
+            <Route path="/passport" element={<Passport />} />
+            <Route path="/arcade" element={<Arcade />} />
 
             <Route path="/characters" element={<Characters />} />
 
@@ -92,11 +107,14 @@ function App() {
         </div>
 
         
+        <RickSpaceship />
+        <MiniRickMorty />
         <div className="relative z-10">
           <Footer />
         </div>
 
       </div>
+    </DiscoveryProvider>
     </PortalProvider>
   </BrowserRouter>
 );
